@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "denngl"
+version = "1.0.0"
+description = "DennGL by Denntech LLC — OpenGL 3.3+ physically based 3D renderer for Python built on ModernGL."
+readme = "README.md"
+license = "MIT"
+authors = [
+    { name = "Denntech LLC", email = "support@denntech.io" },
+]
+requires-python = ">=3.10"
+keywords = [
+    "opengl",
+    "pbr",
+    "3d",
+    "renderer",
+    "moderngl",
+    "architecture",
+    "graphics",
+    "shaders",
+    "denngl",
+    "denntech",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Multimedia :: Graphics :: 3D Rendering",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+dependencies = [
+    "moderngl>=5.13.0",
+    "glcontext>=3.2.0",
+    "numpy>=2.0",
+    "Pillow>=10.0",
+]
+
+[project.optional-dependencies]
+qt = ["PySide6>=6.8"]
+dev = ["pytest>=8.0", "build>=1.0"]
+
+[project.urls]
+Homepage = "https://denntech.io"
+Repository = "https://github.com/jduir023/denngl"
+Issues = "https://github.com/jduir023/denngl/issues"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+denngl = [
+    "shaders/**/*",
+    "shaders/*",
+    "assets/**/*",
+    "assets/*",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
